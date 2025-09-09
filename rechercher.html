@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rechercher un client</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5dc;
+      padding: 20px;
+    }
+    h2 {
+      color: #2e8b57;
+    }
+    input[type="text"], button {
+      padding: 8px;
+      margin: 5px 0;
+    }
+    #resultat {
+      margin-top: 20px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    a {
+      display: inline-block;
+      margin-right: 15px;
+      text-decoration: none;
+      color: #2e8b57;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🔎 Rechercher un client par nom</h2>
+  <a href="enregistrer.html">📝 Enregistrer un client</a>
+  <a href="liste.html">📋Afficher la liste des clients</a>
+  <a href="rechercher.html">🔎 Rechercher un client</a>
+  <a href="modifier.html">✏ Modifier un client</a>
+  <a href="recette.html">📊Recette journalière</a>
+  <a href="supprimer.html">🗑Supprimer un client</a>
+  <br><br>
+
+  <label for="rechercheNom">Nom du client :</label>
+  <input type="text" id="rechercheNom" placeholder="Entrez le nom">
+  <button onclick="rechercherClient()">Rechercher</button>
+
+  <div id="resultat"></div>
+
+  <script>
+    function rechercherClient() {
+      let recherche = document.getElementById("rechercheNom").value.trim().toLowerCase();
+      let clients = JSON.parse(localStorage.getItem("clients")) || [];
+      let resultatDiv = document.getElementById("resultat");
+      resultatDiv.innerHTML = "";
+
+      let clientTrouve = clients.find(function(client) {
+        return client.nom.toLowerCase() === recherche;
+      });
+
+      if (clientTrouve) {
+        let contenu = "<h3>Informations du client trouvé :</h3>";
+        contenu += "<p><strong>Nom :</strong> " + clientTrouve.nom + "</p>";
+        contenu += "<p><strong>Prénom :</strong> " + clientTrouve.prenom + "</p>";
+        contenu += "<p><strong>Adresse :</strong> " + clientTrouve.adresse + "</p>";
+        contenu += "<p><strong>Date commande :</strong> " + clientTrouve.dateCommande + "</p>";
+        contenu += "<p><strong>Date livraison :</strong> " + clientTrouve.dateLivraison + "</p>";
+        contenu += "<p><strong>Heure livraison :</strong> " + clientTrouve.heure + "</p>";
+        contenu += "<p><strong>Mets :</strong><br>" + clientTrouve.mets.join("<br>") + "</p>";
+        contenu += "<p><strong>Jus :</strong><br>" + clientTrouve.jus.join("<br>") + "</p>";
+        contenu += "<p><strong>Facture :</strong> " + clientTrouve.facture + " FCFA</p>";
+        resultatDiv.innerHTML = contenu;
+      } else {
+        resultatDiv.innerHTML = "<p style='color:red;'>Aucun client trouvé avec ce nom.</p>";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Recette journalière</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      padding: 20px;
+    }
+    h2 {
+      color: #b22222;
+    }
+    label {
+      font-weight: bold;
+    }
+    input[type="password"] {
+      padding: 8px;
+      margin: 10px 0;
+      width: 200px;
+    }
+    button {
+      padding: 8px 12px;
+      background-color: #b22222;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #8b0000;
+    }
+    a {
+      display: inline-block;
+      margin-right: 15px;
+      text-decoration: none;
+      color: #b22222;
+      font-weight: bold;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+    th {
+      background-color: #ffe4e1;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📊 Recette journalière</h2>
+  <a href="enregistrer.html">📝Enregistrer un client</a> |
+  <a href="liste.html">📋 Afficher la liste</a> |
+  <a href="rechercher.html">🔎 Rechercher un client</a> |
+  <a href="modifier.html">✏ Modifier un client</a> |
+  <a href="recette.html">📊 Recette journalière</a> |
+  <a href="supprimer.html">🗑Supprimer un client</a>
+  <br><br>
+
+  <label for="motDePasse">Mot de passe admin :</label><br>
+  <input type="password" id="motDePasse">
+  <button onclick="verifierMotDePasse()">Afficher la recette</button>
+
+  <div id="recette" style="display: none;">
+    <h3>Liste complète des clients</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Adresse</th>
+          <th>Date Cmd</th>
+          <th>Date Liv</th>
+          <th>Heure</th>
+          <th>Mets</th>
+          <th>Jus</th>
+          <th>Facture (FCFA)</th>
+        </tr>
+      </thead>
+      <tbody id="tableClients"></tbody>
+    </table>
+  </div>
+
+  <script>
+    function verifierMotDePasse() {
+      let motDePasse = document.getElementById("motDePasse").value;
+      if (motDePasse === "admin123") {
+        document.getElementById("recette").style.display = "block";
+        afficherListeClients();
+      } else {
+        alert("❌ Mot de passe incorrect !");
+      }
+    }
+
+    function afficherListeClients() {
+      let clients = JSON.parse(localStorage.getItem("clients")) || [];
+      let table = document.getElementById("tableClients");
+      table.innerHTML = "";
+
+      for (let i = 0; i < clients.length; i++) {
+        let client = clients[i];
+        let ligne = "<tr>";
+        ligne += "<td>" + client.nom + "</td>";
+        ligne += "<td>" + client.prenom + "</td>";
+        ligne += "<td>" + client.adresse + "</td>";
+        ligne += "<td>" + client.dateCommande + "</td>";
+        ligne += "<td>" + client.dateLivraison + "</td>";
+        ligne += "<td>" + client.heure + "</td>";
+        ligne += "<td>" + client.mets.join(", ") + "</td>";
+        ligne += "<td>" + client.jus.join(", ") + "</td>";
+        ligne += "<td>" + client.facture + "</td>";
+        ligne += "</tr>";
+        table.innerHTML += ligne;
+      }
+    }
+    function calculerRecette() {
+      let total = 0;
+      let clients = JSON.parse(localStorage.getItem("clients")) || [];
+
+      for (let i = 0; i < clients.length; i++) {
+        let facture = parseFloat(clients[i].facture);
+        if (!isNaN(facture)) {
+          total += facture;
+        }
+      }
+      document.getElementById("recetteTotale").textContent = total.toFixed(2) + "FCFA";
+    }
+    //Appel automatique au chargement de la page
+    window.onload = calculerRecette;
+    
+  </script>
+  <h3>Recette journalière</h3>
+  <p>Montant total des ventes : <strong id="recetteTotale">0 FCFA</strong></p>
+</div>
+</body>
+</html>

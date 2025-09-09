@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des Clients</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+  <a href="enregistrer.html">📝Enregistrer un client</a> |
+  <a href="liste.html">📋 Afficher la liste</a> |
+  <a href="rechercher.html">🔎 Rechercher un client</a> |
+  <a href="modifier.html">✏ Modifier un client</a> |
+  <a href="recette.html">📊 Recette journalière</a> |
+  <a href="supprimer.html">🗑Supprimer un client</a>
+  </nav>
+
+  <h1>Liste des clients enregistrés</h1>
+
+  <div id="listeClients"></div>
+
+  <script>
+    function afficherClients() {
+      let clients = JSON.parse(localStorage.getItem("clients")) || [];
+      let div = document.getElementById("listeClients");
+      div.innerHTML = "";
+
+      if (clients.length === 0) {
+        div.innerHTML = "<p>Aucun client enregistré.</p>";
+        return;
+      }
+
+      for (let i = 0; i < clients.length; i++) {
+        let c = clients[i];
+        let clientHTML =
+          "<div class='client'>" +
+            "<p><strong>Nom :</strong> " + c.nom + "</p>" +
+            "<p><strong>Prénom :</strong> " + c.prenom + "</p>" +
+            "<p><strong>Téléphone :</strong> " + c.telephone + "</p>" +
+            "<p><strong>Adresse :</strong> " + c.adresse + "</p>" +
+            "<p><strong>Date commande :</strong> " + c.dateCommande + "</p>" +
+            "<p><strong>Date livraison :</strong> " + c.dateLivraison + "</p>" +
+            "<p><strong>Heure :</strong> " + c.heure + "</p>" +
+            "<p><strong>Mets :</strong> " + (c.mets ? c.mets.join(", ") : "") + "</p>" +
+            "<p><strong>Jus :</strong> " + (c.jus ? c.jus.join(", ") : "") + "</p>" +
+            "<p><strong>Facture :</strong> " + c.facture + " FCFA</p>" +
+            "<hr>" +
+          "</div>";
+        div.innerHTML += clientHTML;
+      }
+    }
+
+    afficherClients();
+  </script>
+    <a href="enregistrer.html">1.Enregistrer un client</a> |
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Supprimer un client</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff8f0;
+      padding: 20px;
+    }
+    h2 {
+      color: #d9534f;
+    }
+    input {
+      padding: 8px;
+      margin: 10px 0;
+      width: 250px;
+    }
+    button {
+      padding: 8px 12px;
+      background-color: #d9534f;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #c9302c;
+    }
+    a {
+      display: inline-block;
+      margin-right: 15px;
+      text-decoration: none;
+      color: #d9534f;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🗑 Supprimer un client</h2>
+  <a href="enregistrer.html">📝Enregistrer un client</a> |
+  <a href="liste.html">📋 Afficher la liste</a> |
+  <a href="rechercher.html">🔎 Rechercher un client</a> |
+  <a href="modifier.html">✏ Modifier un client</a> |
+  <a href="recette.html">📊 Recette journalière</a> |
+  <a href="supprimer.html">🗑Supprimer un client</a>
+  <br><br>
+
+  <label for="nomSupprimer">Nom du client à supprimer :</label><br>
+  <input type="text" id="nomSupprimer" placeholder="Entrez le nom...">
+  <button onclick="supprimerClient()">Supprimer</button>
+
+  <script>
+    function supprimerClient() {
+      let nom = document.getElementById("nomSupprimer").value.trim();
+      if (nom === "") {
+        alert("Veuillez entrer un nom.");
+        return;
+      }
+
+      let clients = JSON.parse(localStorage.getItem("clients")) || [];
+      let index = -1;
+
+      for (let i = 0; i < clients.length; i++) {
+        if (clients[i].nom.toLowerCase() === nom.toLowerCase()) {
+          index = i;
+          break;
+        }
+      }
+
+      if (index !== -1) {
+        clients.splice(index, 1);
+        localStorage.setItem("clients", JSON.stringify(clients));
+        alert("✅ Client supprimé avec succès !");
+        document.getElementById("nomSupprimer").value = "";
+      } else {
+        alert("❌ Client introuvable !");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Enregistrer un Client</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="enregistrer.html">📝Enregistrer un client</a> |
+    <a href="liste.html">📋 Afficher la liste</a> |
+    <a href="rechercher.html">🔎 Rechercher un client</a> |
+    <a href="modifier.html">✏ Modifier un client</a> |
+    <a href="recette.html">📊 Recette journalière</a> |
+    <a href="supprimer.html">🗑Supprimer un client</a>
+  </nav>
+
+  <h1><u>Formulaire d'enregistrement de la commande d'un client</u></h1>
+
+  <form id="formulaire">
+    <label>Nom :</label>
+    <input type="text" id="nom"><br>
+
+    <label>Prénom :</label>
+    <input type="text" id="prenom"><br>
+
+    <label>Téléphone :</label>
+    <input type="text" id="telephone"><br>
+
+    <label>Adresse :</label>
+    <input type="text" id="adresse"><br>
+
+    <label>Date de commande :</label>
+    <input type="date" id="dateCommande"><br>
+
+    <label>Date de livraison :</label>
+    <input type="date" id="dateLivraison"><br>
+
+    <label>Heure de livraison :</label>
+    <input type="time" id="heure"><br><br>
+
+    <h3>Sélection des mets</h3>
+    <div id="listeMets">
+      <label><input type="checkbox" name="mets" value="Faro-Vert">Faro-Vert</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Faro-Blanc">Faro-Blanc</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Faro-vert-Blanc">Faro-vert-Blanc</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Gonré-Oeuf">Gonré-Oeuf</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Gonsala-Blanc">Gonsala-Blanc</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Gonsala-Vert">Gonsala-Vert</label> Quantité : <input type="number" min="1"><br>
+            <label><input type="checkbox" name="mets" value="Gonsala blanc Vert"> Gonsala-blanc-Vert</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Crêpes de Gonré Blanc">Crêpes de Gonré Blanc</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Crêpes de Gonré Vert">Crêpes de Gonré Vert</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Crêpes de Gonré vert et blanc">Crêpes de Gonré Vert et Blanc</label> Quantité : <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Gonré sauté Viande hachée">Gonré sauté Viande hachée</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Gnon au petit mil"> Gnon au petit mil</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Gnon au couscous"> Gnon au couscous</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Zamnin Simple"> Zamnin Simple</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Zamnin sauté avec viande hachée"> Zamnin sauté avec viande hachée</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Zamnin sauté avec viande hachée"> Zamnin sauté sans viande hachée</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Koumvando"> Koumvando</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="KoumVando Sauté"> KoumVando-Sauté</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Babenda"> Babenda</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Tô + Sauce Feuille"> Tô + Sauce Feuille</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Tô simple"> Tô simple</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Riz Gras poisson"> Riz Gras poisson</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Riz Gras Viande de bœuf 25 kg"> Riz Gras Viande de bœuf</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Riz gras"> Riz gras</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Poulet frit"> Poulet frit</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Poulet flambé"> Poulet flambé</label> Quantité: <input type="number" min="1"><br>
+      <label><input type="checkbox" name="mets" value="Brochettes"> Brochettes</label> Quantité: <input type="number" min="1"><br>
+    </div>
+
+    <h3>Sélection des jus</h3>
+    <div id="listeJus">
+      <label><input type="checkbox" name="jus" value="Bissap"> Bissap</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Gingembre"> Gingembre</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Teedo au lait">Teedo au lait</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Tamarind"> Tamarin</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Tangélo">Tangélo</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Yaourt">Yaourt</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Duéguê-Sorgho-Rouge">Duéguê-Sorgho-Rouge</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Duéguê-pétit-mil">Duéguê-pétit-mil</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Dolo-Sorgho">Dolo-Sorgho</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Dolo-Mais">Dolo-Maïs</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Dolo-Mais">Dolo-Mil</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Dolo non fermenté-Sorgho">Dolo non fermenté-Sorgho</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Dolo non fermenté-Mais">Dolo non fermenté-Maïs</label> Quantité : <input type="number" min="0"><br>
+      <label><input type="checkbox" name="jus" value="Dolo non fermenté-Mil">Dolo non fermenté-Mil</label> Quantité : <input type="number" min="0"><br>
+    </div>
+
+    <label>Facture (FCFA) :</label>
+    <input type="number" id="facture"><br><br>
+
+    <button type="button" onclick="enregistrerClient()">Enregistrer</button>
+  </form>
+
+  <script>
+    function enregistrerClient() {
+      let nom = document.getElementById("nom").value;
+      let prenom = document.getElementById("prenom").value;
+      let telephone = document.getElementById("telephone").value;
+      let adresse = document.getElementById("adresse").value;
+      let dateCommande = document.getElementById("dateCommande").value;
+      let dateLivraison = document.getElementById("dateLivraison").value;
+      let heure = document.getElementById("heure").value;
+      let facture = document.getElementById("facture").value;
+
+      let metsChoisis = [];
+      let metsCheckboxes = document.querySelectorAll('#listeMets input[type="checkbox"]');
+      let metsQuantites = document.querySelectorAll('#listeMets input[type="number"]');
+
+      for (let i = 0; i < metsCheckboxes.length; i++) {
+        if (metsCheckboxes[i].checked) {
+          let met = metsCheckboxes[i].value;
+          let quantite = metsQuantites[i].value;
+          metsChoisis.push(met + " (" + quantite + ")");
+        }
+      }
+
+      let jusChoisis = [];
+      let jusCheckboxes = document.querySelectorAll('#listeJus input[type="checkbox"]');
+      let jusQuantites = document.querySelectorAll('#listeJus input[type="number"]');
+
+      for (let i = 0; i < jusCheckboxes.length; i++) {
+        if (jusCheckboxes[i].checked) {
+          let jus = jusCheckboxes[i].value;
+          let quantite = jusQuantites[i].value;
+          jusChoisis.push(jus + " (" + quantite + ")");
+        }
+      }
+
+      let client = {
+        nom: nom,
+        prenom: prenom,
+        telephone: telephone,
+        adresse: adresse,
+        dateCommande: dateCommande,
+        dateLivraison: dateLivraison,
+        heure: heure,
+        mets: metsChoisis,
+        jus: jusChoisis,
+        facture: facture
+      };
+
+      let clients = JSON.parse(localStorage.getItem("clients")) || [];
+      clients.push(client);
+      localStorage.setItem("clients", JSON.stringify(clients));
+      alert("Client enregistré avec succès !");
+      document.getElementById("formulaire").reset();
+    }
+  </script>
+
+</body>
+</html>
